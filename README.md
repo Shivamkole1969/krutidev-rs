@@ -65,6 +65,7 @@ Files are read as UTF-8. With no file name (or `-`) the tool reads standard inpu
 - Devanagari digits, danda, quotes, and the punctuation keys that Kruti Dev moves around.
 - Curly quotes that word processors insert in place of the `'` and `"` keys.
 - Precomposed nukta letters and zero-width joiners in Unicode input.
+- Marathi typed in Kruti Dev: ळ, ऑ / ॅ and the "eyelash" र in both of its Unicode spellings (ऱ् and र् + zero-width joiner).
 
 ## Limits
 
@@ -79,6 +80,7 @@ Please read these before you rely on it.
 ## How it is tested
 
 - 57 hand-checked words and phrases, in both directions, covering the short-i sign, reph, half letters, nukta and conjuncts.
+- 24 everyday Marathi words must survive Unicode to Kruti Dev to Unicode unchanged.
 - Six full Hindi passages (about 6,700 characters) must survive Unicode to Kruti Dev to Unicode unchanged.
 - A differential test of 12,500 cases (random Kruti Dev strings, random Devanagari, shuffled real sentences) against the JavaScript implementation that runs the browser converter linked below. The fixtures are in the git repository under `tests/fixtures/`.
 - Edge cases: empty input, lone signs, emoji, a 1.5 MB single line (the converter runs in linear time).

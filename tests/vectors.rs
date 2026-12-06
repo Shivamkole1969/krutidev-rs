@@ -137,6 +137,48 @@ fn precomposed_nukta_letters_and_joiners_are_accepted() {
 }
 
 #[test]
+fn marathi_words_survive_the_round_trip() {
+    // Marathi typed in Kruti Dev uses the same font: ळ, the eyelash र (ऱ्ह, ऱ्य) and ऑ / ॅ.
+    for word in [
+        "मराठी",
+        "महाराष्ट्र",
+        "शाळा",
+        "बाळ",
+        "कळवा",
+        "ऑफिस",
+        "कऱ्हाड",
+        "दऱ्या",
+        "ज्ञानेश्वर",
+        "पुणे",
+        "मुंबई",
+        "आणि",
+        "विद्यार्थ्यांना",
+        "कार्यालय",
+        "सूचना",
+        "ग्रामपंचायत",
+        "तऱ्हा",
+        "सर्वांना",
+        "होळी",
+        "डॉक्टर",
+        "लॅपटॉप",
+        "जिल्हा परिषद",
+        "तहसीलदार",
+        "प्रमाणपत्र",
+    ] {
+        assert_eq!(to_unicode(&to_krutidev(word)), word, "{word}");
+    }
+}
+
+#[test]
+fn eyelash_ra_with_a_joiner_is_read_as_rra() {
+    // र् + zero-width joiner is the other spelling of ऱ्
+    assert_eq!(to_krutidev("दर\u{94D}\u{200D}या"), to_krutidev("दऱ्या"));
+    assert_eq!(to_unicode(&to_krutidev("कर\u{94D}\u{200D}हाड")), "कऱ्हाड");
+    // a plain reph is unchanged
+    assert_eq!(to_krutidev("धर्म"), "/keZ");
+}
+
+#[test]
 fn text_without_glyphs_passes_through() {
     assert_eq!(to_unicode(""), "");
     assert_eq!(to_krutidev(""), "");

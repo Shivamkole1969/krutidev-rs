@@ -1,6 +1,6 @@
 //! Unicode -> Kruti Dev.
 
-use crate::engine::{at, decompose_nukta, is_cons, is_space, nfc_devanagari, u2k};
+use crate::engine::{at, decompose_nukta, is_cons, is_space, nfc_devanagari, replace_seq, u2k};
 use crate::tables::{HAL, NUKTA, PRE_I, REPH};
 
 const I: char = '\u{93F}'; // ि
@@ -31,7 +31,8 @@ fn is_vowel_sign(c: Option<char>) -> bool {
 ///
 /// * The short-i sign is written before its consonant cluster and the reph after its syllable, the
 ///   way a typist enters them.
-/// * Precomposed nukta letters (क़ ... य़) are accepted; zero-width joiners are dropped.
+/// * Precomposed nukta letters (क़ ... य़) are accepted; zero-width joiners are dropped, except that
+///   र् + zero-width joiner (the Marathi eyelash र) is read as ऱ्.
 /// * Straight quotes become curly quotes, because the font has no straight ones.
 /// * ASCII digits stay ASCII; Devanagari digits use the font's own digit glyphs.
 /// * Latin letters in the input are left as they are, so they will show as Hindi glyphs in the font.
@@ -43,7 +44,13 @@ fn is_vowel_sign(c: Option<char>) -> bool {
 /// ```
 pub fn to_krutidev(unicode: &str) -> String {
     let input: Vec<char> = unicode.chars().collect();
-    let s: Vec<char> = nfc_devanagari(&input)
+    // Marathi "eyelash" र has two spellings: ऱ् and र् + zero-width joiner. Read the second as the first.
+    let s = replace_seq(
+        &nfc_devanagari(&input),
+        &[RA, HAL, '\u{200D}'],
+        &['\u{931}', HAL],
+    );
+    let s: Vec<char> = s
         .into_iter()
         .filter(|&c| c != '\u{200C}' && c != '\u{200D}')
         .collect();

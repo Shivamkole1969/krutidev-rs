@@ -1,0 +1,27 @@
+[package]
+name = "krutidev"
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.70"
+description = "Convert Hindi text between the legacy Kruti Dev font encoding and Unicode Devanagari, both ways, with a detector and a small CLI. No dependencies."
+license = "MIT OR Apache-2.0"
+repository = "https://github.com/Shivamkole1969/krutidev-rs"
+documentation = "https://docs.rs/krutidev"
+readme = "README.md"
+keywords = ["hindi", "devanagari", "krutidev", "unicode", "converter"]
+categories = ["text-processing", "internationalization", "encoding", "command-line-utilities"]
+exclude = ["tools/", ".github/", "tests/fixtures/fuzz_*"]
+
+[lib]
+name = "krutidev"
+path = "src/lib.rs"
+
+[[bin]]
+name = "krutidev"
+path = "src/bin/krutidev.rs"
+doc = false
+
+[profile.release]
+lto = true
+codegen-units = 1
+strip = true
